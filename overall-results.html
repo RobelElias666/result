@@ -1,167 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Department Cup - Overall Results</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg: #0b1220;
-      --panel: #121d31;
-      --panel2: #17243b;
-      --text: #edf3ff;
-      --muted: #9aabc5;
-      --gold: #f5c451;
-      --line: rgba(255,255,255,.09);
-      --green: #45c486;
-      --red: #ff7777;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 28px 16px;
-      background: radial-gradient(circle at top, #1b3154 0, var(--bg) 48%);
-      color: var(--text); font-family: Arial, Helvetica, sans-serif;
-    }
-    .container { width: min(760px, 100%); margin: 0 auto; }
-    header { text-align: center; margin: 14px 0 26px; }
-    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 3px; }
-    h1 { margin: 10px 0 8px; font-size: clamp(27px, 6vw, 42px); }
-    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
-    .card {
-      background: rgba(18,29,49,.94); border: 1px solid var(--line);
-      border-radius: 18px; padding: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.25);
-    }
-    .topline { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
-    h2 { margin:0; font-size:19px; }
-    .badge { color:var(--gold); background:rgba(245,196,81,.12); border:1px solid rgba(245,196,81,.25);
-      padding:7px 11px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:1px; }
-    #message { color:var(--muted); text-align:center; padding:30px 10px; line-height:1.6; }
-    .row {
-      display:grid; grid-template-columns:42px minmax(0,1fr) auto; align-items:center;
-      gap:12px; padding:15px 12px; border-bottom:1px solid var(--line);
-    }
-    .row:last-child { border-bottom:0; }
-    .rank { width:34px; height:34px; display:grid; place-items:center; border-radius:50%;
-      background:var(--panel2); color:var(--muted); font-weight:800; }
-    .row:nth-child(1) .rank { background:rgba(245,196,81,.18); color:var(--gold); }
-    .name { font-weight:800; font-size:15px; }
-    .department { color:var(--muted); font-size:12px; margin-top:5px; }
-    .votes { text-align:right; font-weight:800; white-space:nowrap; }
-    .votes small { display:block; color:var(--muted); font-size:11px; font-weight:400; margin-top:4px; }
-    .bar-wrap { height:6px; background:#263650; border-radius:99px; margin-top:9px; overflow:hidden; }
-    .bar { height:100%; width:0; background:linear-gradient(90deg,#d49b27,var(--gold)); border-radius:99px; }
-    .footer { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; color:var(--muted); font-size:12px; }
-    button { border:1px solid var(--line); background:var(--panel2); color:var(--text); padding:9px 13px;
-      border-radius:9px; cursor:pointer; font-weight:700; }
-    button:hover { border-color:var(--gold); }
-    .note { color:var(--muted); font-size:11px; line-height:1.5; text-align:center; margin:17px 8px 0; }
-    @media (max-width:480px) {
-      body { padding:18px 12px; }
-      .card { padding:16px 12px; }
-      .row { grid-template-columns:34px minmax(0,1fr) auto; gap:8px; padding:13px 4px; }
-      .rank { width:30px; height:30px; }
-      .name { font-size:14px; }
-      .votes { font-size:14px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department Cup - Overall Results</title>
+<meta name="description" content="Official overall results of the Department Cup transfer window fan vote.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#17613a;--g2:#1b6a40;--chalk:#f4f1e8;--dim:#cfe0d3;--ink:#0d2a18;--yel:#ffd23f}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 'Public Sans',system-ui,sans-serif;color:var(--chalk);min-height:100vh;background:repeating-linear-gradient(90deg,var(--g) 0 64px,var(--g2) 64px 128px)}
+.container{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+h1,h2,.rank,.big{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;line-height:.95}
+h1{font-size:clamp(46px,13vw,84px);margin-bottom:12px}
+h2{font-size:28px}
+small{color:var(--dim);font-size:14px}
+.subtitle{color:var(--dim);max-width:46ch;margin-bottom:22px}
+.box{border:2px solid var(--chalk);border-radius:6px;padding:14px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.big{font-size:40px}
+.badge{background:var(--yel);color:var(--ink);padding:4px 10px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#message{color:var(--dim);padding:24px 0;line-height:1.6}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;margin-bottom:18px}
+.pod{border:2px solid var(--chalk);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:4px;min-height:150px}
+.pod.p1{background:var(--yel);border-color:var(--yel);color:var(--ink);min-height:190px;order:2}
+.pod.p2{order:1}.pod.p3{order:3}
+.pod .rank{font-size:44px}
+.pod .name{font-weight:600;overflow-wrap:anywhere}
+.pod .val{margin-top:auto;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:30px;line-height:1}
+.pod.p1 small{color:var(--ink)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input{font:inherit;flex:1;min-width:180px;padding:12px 14px;border:2px solid var(--chalk);border-radius:6px;background:rgba(0,0,0,.2);color:var(--chalk)}
+::placeholder{color:var(--dim)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;font-weight:600;color:var(--chalk);background:none;border:2px solid var(--chalk);border-radius:6px;padding:6px 12px;cursor:pointer}
+.chip.on{background:var(--chalk);color:var(--ink)}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 12px;margin:10px 0;border:2px solid var(--chalk);border-radius:6px}
+.rank{font-size:32px}
+.name{font-weight:600}
+.department{color:var(--dim);font-size:14px}
+.votes{text-align:right;font-weight:600;white-space:nowrap}
+.votes small{display:block}
+.bar-wrap{height:8px;background:rgba(0,0,0,.25);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--yel);border-radius:4px;transition:width .6s ease-out}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;padding:13px 20px;border:2px solid var(--yel);border-radius:6px;background:var(--yel);color:var(--ink);cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
+.btn.ghost{background:none;color:var(--chalk);border-color:var(--chalk)}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.note{color:var(--dim);font-size:14px;max-width:52ch;margin-bottom:20px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--chalk);color:var(--ink);padding:10px 18px;border-radius:6px;font-weight:600;z-index:9}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+@media (max-width:520px){
+  .podium{grid-template-columns:1fr}
+  .pod,.pod.p1{min-height:0;order:0}
+  .pod.p1{order:-1}
+  .row{grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:12px 10px}
+  .rank{font-size:28px}
+  .big{font-size:34px}
+}
+</style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <div class="eyebrow">DEPARTMENT CUP</div>
-      <h1>Overall Results</h1>
-      <p class="subtitle">The players with the highest total votes across all departments.</p>
-    </header>
+<main class="container">
+  <header>
+    <h1>Department Cup overall results</h1>
+    <p class="subtitle">The players with the highest total votes across all departments. Market value comes from the fan vote: the top player is worth €100M.</p>
+  </header>
 
-    <section class="card">
+  <section>
+    <div class="box" id="stats" hidden>
+      <div><small>Total votes</small><div class="big" id="total">0</div></div>
+      <div><small>Players voted for</small><div class="big" id="count">0</div></div>
+    </div>
+
+    <div class="box" style="display:block">
       <div class="topline">
-        <h2>🏆 Overall Leaderboard</h2>
-        <span class="badge">OFFICIAL RESULTS</span>
+        <h2>🏆 Overall leaderboard</h2>
+        <span class="badge">Official results</span>
       </div>
-      <div id="message">Loading results...</div>
-      <div id="results" hidden></div>
+      <div id="message">Loading results…</div>
+      <div id="results" hidden>
+        <div id="podium"></div>
+        <div class="tools"><input id="q" type="search" placeholder="Search by player or department" autocomplete="off" aria-label="Search players"></div>
+        <div class="chips" id="chips"></div>
+        <div id="list"></div>
+      </div>
       <div class="footer">
-        <span id="updated">Not yet updated</span>
-        <button id="refresh" type="button">↻ Refresh</button>
+        <small id="updated">Not yet updated</small>
+        <div class="btns">
+          <button id="share" class="btn ghost" type="button">Share</button>
+          <button id="refresh" class="btn" type="button">↻ Refresh</button>
+        </div>
       </div>
-    </section>
-    <p class="note">Results are displayed only after the administrator announces them. Vote totals are read from the Department Cup Supabase database.</p>
-  </main>
+    </div>
+  </section>
 
-  <script>
-    // Add your Supabase Project URL and Publishable (or legacy anon) key here.
-    // Never put a Supabase secret/service_role key in this public HTML file.
-    const SUPABASE_URL = "https://vzemtlblwungzxhcchpm.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_12L4Ryh31oR081FqGH5JgQ_JP2XOTex";
+  <p class="note">Results are displayed only after the administrator announces them. Vote totals are read from the Department Cup Supabase database and refresh automatically every minute.</p>
+  <a class="btn ghost" href="https://t.me/checklll333" target="_blank" rel="noopener">Follow @checklll333</a>
+</main>
 
-    const messageEl = document.getElementById("message");
-    const resultsEl = document.getElementById("results");
-    const updatedEl = document.getElementById("updated");
-    const refreshButton = document.getElementById("refresh");
+<script>
+  // Add your Supabase Project URL and Publishable (or legacy anon) key here.
+  // Never put a Supabase secret/service_role key in this public HTML file.
+  const SUPABASE_URL = "https://vzemtlblwungzxhcchpm.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_12L4Ryh31oR081FqGH5JgQ_JP2XOTex";
 
-    async function loadResults() {
+  const $ = id => document.getElementById(id);
+  const messageEl = $("message"), resultsEl = $("results"), updatedEl = $("updated"), refreshButton = $("refresh");
+  const state = { rows: [], dept: "all", q: "" };
+  let client = null;
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+  }
+
+  function toast(text) {
+    const e = document.createElement("div");
+    e.className = "toast"; e.textContent = text;
+    document.body.append(e); setTimeout(() => e.remove(), 2600);
+  }
+
+  async function loadResults(silent) {
+    refreshButton.disabled = true;
+    if (!silent) {
       messageEl.hidden = false;
-      messageEl.textContent = "Loading results...";
+      messageEl.textContent = "Loading results…";
       resultsEl.hidden = true;
-      resultsEl.innerHTML = "";
+      $("stats").hidden = true;
+    }
 
-      if (SUPABASE_URL.includes("YOUR_SUPABASE") || SUPABASE_ANON_KEY.includes("YOUR_SUPABASE")) {
-        messageEl.textContent = "Setup required: add your Supabase Project URL and Publishable/anon key in this HTML file.";
+    if (SUPABASE_URL.includes("YOUR_SUPABASE") || SUPABASE_ANON_KEY.includes("YOUR_SUPABASE")) {
+      messageEl.textContent = "Setup required: add your Supabase Project URL and Publishable/anon key in this HTML file.";
+      refreshButton.disabled = false;
+      return;
+    }
+
+    try {
+      client = client || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const { data, error } = await client.rpc("get_results");
+      if (error) throw error;
+
+      // Only show the overall category, not the department-by-department results.
+      const overall = (data || [])
+        .filter(item => String(item.category).toLowerCase() === "overall")
+        .sort((a, b) => Number(b.vote_count) - Number(a.vote_count));
+
+      if (overall.length === 0) {
+        messageEl.hidden = false; resultsEl.hidden = true; $("stats").hidden = true;
+        messageEl.textContent = "No overall results are available yet. Results may not have been announced, or no overall votes have been recorded.";
+        updatedEl.textContent = "Checked just now";
         return;
       }
 
-      try {
-        const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        const { data, error } = await client.rpc("get_results");
-        if (error) throw error;
+      const maxVotes = Math.max(...overall.map(i => Number(i.vote_count) || 0), 1);
+      state.rows = overall.map((item, index) => {
+        const votes = Number(item.vote_count) || 0;
+        return {
+          rank: index + 1,
+          name: item.player_name || "Unknown player",
+          dept: item.department || "Department not available",
+          votes,
+          percent: (votes / maxVotes) * 100,
+          value: Math.round((votes / maxVotes) * 100)
+        };
+      });
 
-        // Only show the overall category, not the department-by-department results.
-        const overall = (data || [])
-          .filter(item => String(item.category).toLowerCase() === "overall")
-          .sort((a, b) => Number(b.vote_count) - Number(a.vote_count));
-
-        if (overall.length === 0) {
-          messageEl.textContent = "No overall results are available yet. Results may not have been announced, or no overall votes have been recorded.";
-          updatedEl.textContent = "Checked just now";
-          return;
-        }
-
-        const maxVotes = Math.max(...overall.map(item => Number(item.vote_count) || 0), 1);
-        resultsEl.innerHTML = overall.map((item, index) => {
-          const votes = Number(item.vote_count) || 0;
-          const percent = (votes / maxVotes) * 100;
-          const department = item.department || "Department not available";
-          return `
-            <div class="row">
-              <div class="rank">${index + 1}</div>
-              <div>
-                <div class="name">${escapeHtml(item.player_name || "Unknown player")}</div>
-                <div class="department">${escapeHtml(department)}</div>
-                <div class="bar-wrap"><div class="bar" style="width:${percent}%"></div></div>
-              </div>
-              <div class="votes">${votes.toLocaleString()}<small>${votes === 1 ? "vote" : "votes"}</small></div>
-            </div>`;
-        }).join("");
-
-        messageEl.hidden = true;
-        resultsEl.hidden = false;
-        updatedEl.textContent = "Last updated: " + new Date().toLocaleTimeString();
-      } catch (error) {
-        console.error("Could not load results:", error);
+      $("total").textContent = state.rows.reduce((s, r) => s + r.votes, 0).toLocaleString();
+      $("count").textContent = state.rows.length.toLocaleString();
+      $("stats").hidden = false;
+      messageEl.hidden = true;
+      resultsEl.hidden = false;
+      render();
+      updatedEl.textContent = "Last updated: " + new Date().toLocaleTimeString();
+    } catch (error) {
+      console.error("Could not load results:", error);
+      if (!silent) {
+        messageEl.hidden = false;
         messageEl.textContent = "Could not load results. Check your Supabase URL/key, database function, and internet connection. Details: " + (error.message || "Unknown error");
-        updatedEl.textContent = "Update failed";
       }
+      updatedEl.textContent = "Update failed";
+    } finally {
+      refreshButton.disabled = false;
     }
+  }
 
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[character]);
-    }
+  function rowHtml(r) {
+    return `
+      <div class="row">
+        <div class="rank">${r.rank}</div>
+        <div>
+          <div class="name">${escapeHtml(r.name)}</div>
+          <div class="department">${escapeHtml(r.dept)}</div>
+          <div class="bar-wrap"><div class="bar" style="width:${r.percent}%"></div></div>
+        </div>
+        <div class="votes">${r.votes.toLocaleString()}<small>${r.votes === 1 ? "vote" : "votes"} · €${r.value}M</small></div>
+      </div>`;
+  }
 
-    refreshButton.addEventListener("click", loadResults);
-    loadResults();
-  </script>
+  function render() {
+    const depts = [...new Set(state.rows.map(r => r.dept))].sort();
+    if (state.dept !== "all" && !depts.includes(state.dept)) state.dept = "all";
+    $("chips").innerHTML = ["all", ...depts].map(d =>
+      `<button type="button" class="chip ${d === state.dept ? "on" : ""}" data-d="${escapeHtml(d)}">${d === "all" ? "All departments" : escapeHtml(d)}</button>`
+    ).join("");
+
+    const q = state.q.trim().toLowerCase();
+    const filtering = state.dept !== "all" || q !== "";
+    const matches = state.rows.filter(r =>
+      (state.dept === "all" || r.dept === state.dept) &&
+      (r.name + " " + r.dept).toLowerCase().includes(q));
+
+    // Podium shows the overall top 3 when no filter is active.
+    const top = filtering ? [] : state.rows.slice(0, 3);
+    $("podium").innerHTML = top.length ? `<div class="podium">${top.map(r => `
+      <div class="pod p${r.rank}">
+        <div class="rank">${r.rank}</div>
+        <div class="name">${escapeHtml(r.name)}</div>
+        <small>${escapeHtml(r.dept)}</small>
+        <div class="val">€${r.value}M</div>
+        <small>${r.votes.toLocaleString()} ${r.votes === 1 ? "vote" : "votes"}</small>
+      </div>`).join("")}</div>` : "";
+
+    const rest = filtering ? matches : matches.slice(3);
+    $("list").innerHTML = rest.length
+      ? rest.map(rowHtml).join("")
+      : (filtering ? "<p>No players match your search.</p>" : "");
+  }
+
+  async function share() {
+    const d = { title: document.title, text: "See the official Department Cup overall results!", url: location.href.split("#")[0] };
+    try {
+      if (navigator.share) await navigator.share(d);
+      else { await navigator.clipboard.writeText(d.url); toast("Link copied"); }
+    } catch (e) {}
+  }
+
+  $("chips").addEventListener("click", e => {
+    const b = e.target.closest("[data-d]");
+    if (b) { state.dept = b.dataset.d; render(); }
+  });
+  $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+  $("share").addEventListener("click", share);
+  refreshButton.addEventListener("click", () => loadResults(false));
+
+  loadResults(false);
+  setInterval(() => { if (!document.hidden) loadResults(true); }, 60000);
+</script>
 </body>
 </html>
