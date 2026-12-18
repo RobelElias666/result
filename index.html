@@ -67,7 +67,7 @@ input{font:inherit;flex:1;min-width:180px;padding:12px 14px;border:2px solid var
 <main class="container">
   <header>
     <h1>Department Cup overall results</h1>
-    <p class="subtitle">The players with the highest total votes across all departments. Market value comes from the fan vote: the top player is worth €100M.</p>
+    <p class="subtitle">The players with the highest total votes across all departments.</p>
   </header>
 
   <section>
@@ -198,7 +198,7 @@ input{font:inherit;flex:1;min-width:180px;padding:12px 14px;border:2px solid var
           <div class="department">${escapeHtml(r.dept)}</div>
           <div class="bar-wrap"><div class="bar" style="width:${r.percent}%"></div></div>
         </div>
-        <div class="votes">${r.votes.toLocaleString()}<small>${r.votes === 1 ? "vote" : "votes"} · €${r.value}M</small></div>
+        <div class="votes">${r.votes.toLocaleString()}<small>${r.votes === 1 ? "vote" : "votes"}</small></div>
       </div>`;
   }
 
@@ -222,8 +222,8 @@ input{font:inherit;flex:1;min-width:180px;padding:12px 14px;border:2px solid var
         <div class="rank">${r.rank}</div>
         <div class="name">${escapeHtml(r.name)}</div>
         <small>${escapeHtml(r.dept)}</small>
-        <div class="val">€${r.value}M</div>
-        <small>${r.votes.toLocaleString()} ${r.votes === 1 ? "vote" : "votes"}</small>
+        <div class="val">${r.votes.toLocaleString()}</div>
+        <small>${r.votes === 1 ? "vote" : "votes"}</small>
       </div>`).join("")}</div>` : "";
 
     const rest = filtering ? matches : matches.slice(3);
